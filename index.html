@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulverização">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Meu Controle de Pulverização</title>
+<style>
+:root{--green:#173d2a;--green2:#24613f;--bg:#f3f6f2;--card:#fff;--ink:#17231b;--muted:#637067;--line:#dce5dc;--orange:#fff3d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{background:var(--green);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+header .eyebrow{font-size:12px;opacity:.8;letter-spacing:.08em;text-transform:uppercase}header h1{font-size:23px;margin:6px 0 4px}header p{margin:0;color:#d5e5d8;font-size:13px}
+nav{display:flex;gap:7px;padding:14px 12px 4px;overflow:auto}
+nav button{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;padding:10px 13px;white-space:nowrap;font-weight:650}
+nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+main{padding:12px;max-width:720px;margin:auto}.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 2px 8px #193d2a08}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f5ef;border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:4px;color:var(--green)}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfdacf;border-radius:11px;background:#fff;color:var(--ink);font:inherit;min-height:44px}
+textarea{min-height:72px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button.primary,.primary{background:var(--green2);color:#fff;border:0;border-radius:12px;padding:13px 15px;font-weight:700;width:100%;font-size:15px}
+button.secondary{background:#edf3ed;color:var(--green);border:1px solid var(--line);border-radius:11px;padding:11px;font-weight:650}
+button.danger{background:#fff0ee;color:#9b2c22;border:1px solid #f1d0cc;border-radius:10px;padding:8px 10px}
+.product{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}
+.product-head{display:flex;justify-content:space-between;align-items:center}
+.note{background:var(--orange);border:1px solid #f0dfb7;padding:12px;border-radius:12px;font-size:13px;line-height:1.4}
+.muted{color:var(--muted);font-size:13px}.result{font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.hidden{display:none!important}.pill{display:inline-block;background:#e8f1e9;color:var(--green);padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){main{padding:18px}.grid.four{grid-template-columns:repeat(4,1fr)}}
+@media print{body{background:#fff;padding:0}header,nav,.no-print,footer{display:none!important}main{padding:0;max-width:none}.page{display:none!important}#report.page{display:block!important}.card{box-shadow:none;break-inside:avoid}.note{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Assistente agrícola particular</div>
+<h1>Meu Controle de Pulverização</h1>
+<p>Planeje, calcule e registre suas aplicações.</p>
+</header>
+<nav class="no-print">
+<button class="active" data-tab="inicio">Início</button>
+<button data-tab="nova">Nova aplicação</button>
+<button data-tab="produtos">Produtos</button>
+<button data-tab="historico">Histórico</button>
+</nav>
+<main>
+<section id="inicio" class="page active">
+<div class="card">
+<h2>Seu equipamento</h2>
+<div class="grid">
+<div class="stat"><small>Drone</small><strong>T20 · 20 L</strong></div>
+<div class="stat"><small>Misturador</small><strong>200 L</strong></div>
+<div class="stat"><small>Faixa configurada</small><strong>7 m</strong></div>
+<div class="stat"><small>Velocidade</small><strong>20 km/h</strong></div>
+<div class="stat"><small>Volume de calda</small><strong>25 L/ha</strong></div>
+<div class="stat"><small>Altura informada</small><strong>> 10 m</strong></div>
+</div>
+</div>
+<div class="card">
+<h2>Área de referência</h2>
+<div class="stat"><small>Área cadastrada</small><strong id="homeArea">30,78 ha</strong></div>
+<p class="muted">Você pode alterar a área em cada nova aplicação.</p>
+<button class="primary" onclick="showTab('nova')">＋ Planejar aplicação</button>
+</div>
+<div class="note"><b>Atenção:</b> os cálculos ajudam no planejamento, mas não confirmam que um produto, dose, mistura ou aplicação com drone esteja autorizado. Confira sempre a bula, o registro, as regras aplicáveis e as condições meteorológicas antes de aplicar.</div>
+</section>
+<section id="nova" class="page">
+<div class="card">
+<h2>Identificação da aplicação</h2>
+<div class="row">
+<div><label>Data</label><input id="date" type="date"></div>
+<div><label>Área (hectares)</label><input id="area" type="number" step="0.01" value="30.78"></div>
+</div>
+<label>Fazenda / talhão</label><input id="field" placeholder="Ex.: Pasto do fundo">
+<div class="row">
+<div><label>Cultura</label><input id="crop" placeholder="Ex.: Pastagem"></div>
+<div><label>Tipo de aplicação</label><select id="kind"><option>Herbicida</option><option>Inseticida</option><option>Fungicida</option><option>Dessecação</option><option>Adubação foliar</option><option>Aplicação em descida</option><option>Outra</option></select></div>
+</div>
+<label>Estágio da cultura</label><input id="stage" placeholder="Ex.: formação, manutenção, V6, R1">
+<label>Praga / alvo / problema</label><input id="target" placeholder="Ex.: plantas daninhas, lagarta, percevejo">
+<label>Observações e condições do clima</label><textarea id="notes" placeholder="Vento, temperatura, umidade, horário, observações..."></textarea>
+</div>
+<div class="card">
+<h2>Produtos da aplicação</h2>
+<p class="muted">Informe a dose exatamente como consta na bula/rótulo. A unidade precisa corresponder à forma de recomendação.</p>
+<div id="products"></div>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="addProduct()">＋ Adicionar produto</button>
+</div>
+<div class="card">
+<h2>Resultado do planejamento</h2>
+<div class="grid">
+<div class="stat"><small>Calda total estimada</small><strong id="totalMix">769,5 L</strong></div>
+<div class="stat"><small>Tanques de 20 L</small><strong id="tankCount">39</strong></div>
+<div class="stat"><small>Área por tanque cheio</small><strong>0,80 ha</strong></div>
+<div class="stat"><small>Preparações de 200 L</small><strong id="mixCount">4</strong></div>
+</div>
+<div id="calcResults" class="result">Adicione produtos e informe as doses para calcular as quantidades.</div>
+<div class="note" style="margin-top:12px">Cálculo volumétrico: área × 25 L/ha. Para doses por hectare, o app calcula a quantidade total e a fração por tanque. Para doses por 100 L, calcula com base no volume total de calda. Verifique a bula e a compatibilidade separadamente.</div>
+<button class="primary" style="margin-top:12px" onclick="saveApplication()">Salvar aplicação neste iPhone</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="makeReport()">Gerar / imprimir PDF</button>
+</div>
+</section>
+<section id="produtos" class="page">
+<div class="card">
+<h2>Cadastro de produtos</h2>
+<p class="muted">Guarde nomes e informações de rótulo para facilitar o preenchimento. O cadastro não substitui a bula oficial.</p>
+<label>Nome comercial</label><input id="libName" placeholder="Nome do produto">
+<div class="row">
+<div><label>Categoria</label><select id="libType"><option>Herbicida</option><option>Inseticida</option><option>Fungicida</option><option>Adjuvante</option><option>Fertilizante foliar</option><option>Outro</option></select></div>
+<div><label>Ingrediente ativo (opcional)</label><input id="libActive" placeholder="Ingrediente ativo"></div>
+</div>
+<label>Observação de bula / registro</label><textarea id="libNote" placeholder="Anote referência da bula, cultura e restrições verificadas..."></textarea>
+<button class="primary" onclick="saveProduct()">Salvar produto</button>
+<div id="productLibrary" style="margin-top:12px"></div>
+</div>
+</section>
+<section id="historico" class="page">
+<div class="card">
+<h2>Histórico salvo neste iPhone</h2>
+<div id="historyList" class="muted">Nenhuma aplicação salva ainda.</div>
+<button class="secondary no-print" style="width:100%;margin-top:12px" onclick="exportBackup()">Exportar cópia dos dados (JSON)</button>
+<label class="no-print">Importar cópia de segurança</label>
+<input class="no-print" type="file" accept="application/json" onchange="importBackup(event)">
+<button class="danger no-print" style="margin-top:12px" onclick="clearAll()">Apagar todos os dados deste aparelho</button>
+</div>
+</section>
+<section id="report" class="page">
+<div class="card">
+<h2>Relatório de pulverização</h2>
+<div id="reportContent"></div>
+</div>
+</section>
+</main>
+<footer>Dados armazenados localmente neste aparelho. Faça cópias de segurança regularmente.</footer>
+<script>
+const CONFIG={drone:20,mixer:200,rate:25,swath:7,speed:20,height:"Acima de 10 m"};
+let products=[],library=JSON.parse(localStorage.getItem("spray_library")||"[]"),history=JSON.parse(localStorage.getItem("spray_history")||"[]");
+const =id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:3});
+function showTab(tab){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));(tab).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab=tab));if(tab="historico")renderHistory();if(tab==="produtos")renderLibrary();window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function addProduct(data={}){products.push({type:data.type||"Herbicida",name:data.name||"",dose:data.dose||"",unit:data.unit||"L/ha",target:data.target||""});renderProducts()}
+function removeProduct(i){products.splice(i,1);renderProducts()}
+function renderProducts(){
+("products").innerHTML="";
+products.forEach((p,i)=>{
+const d=document.createElement("div");d.className="product";
+d.innerHTML=`<div class="product-head"><b>Produto ${i+1}</b><button class="danger" onclick="removeProduct(${i})">Remover</button></div>
+<label>Categoria</label><select data-k="type"><option>Herbicida</option><option>Inseticida</option><option>Fungicida</option><option>Adjuvante</option><option>Fertilizante foliar</option><option>Outro</option></select>
+<label>Nome comercial</label><input data-k="name" placeholder="Nome exatamente como no rótulo">
+<div class="row"><div><label>Dose</label><input data-k="dose" type="number" step="any" placeholder="Ex.: 0,5"></div><div><label>Unidade</label><select data-k="unit"><option>L/ha</option><option>mL/ha</option><option>kg/ha</option><option>g/ha</option><option>L/100 L</option><option>mL/100 L</option><option>kg/100 L</option><option>g/100 L</option></select></div></div>
+<label>Alvo / finalidade</label><input data-k="target" placeholder="Alvo informado na bula">`;
+d.querySelectorAll("[data-k]").forEach(el=>{let k=el.dataset.k;el.value=p[k];el.addEventListener("input",()=>{p[k]=el.value;calculate()})});
+$("products").appendChild(d);
+});
+calculate();
+}
+function val(id){return $(id).value.trim()}
+function calculate(){
+const area=Number(val("area"))||0,total=area*CONFIG.rate,tanks=Math.ceil(total/CONFIG.drone),mixes=Math.ceil(total/CONFIG.mixer);
+$("totalMix").textContent=fmt(total)+" L";$("tankCount").textContent=tanks;$("mixCount").textContent=mixes;
+let lines=[];
+products.forEach(p=>{
+const dose=Number(p.dose);if(!p.name||!p.dose||!Number.isFinite(dose)||dose<0)return;
+let totalProduct,unit,perTank;
+if(p.unit.endsWith("/ha")){
+const factor=p.unit.startsWith("mL")||p.unit.startsWith("g")?0.001:1;
+totalProduct=dose*factor*area;unit=(p.unit.startsWith("mL")||p.unit.startsWith("g"))?(p.unit.startsWith("mL")?"L":"kg"):(p.unit.startsWith("L")?"L":"kg");
+perTank=total>0?totalProduct*Math.min(CONFIG.drone,total)/total:0;
+}else{
+const factor=p.unit.startsWith("mL")||p.unit.startsWith("g")?0.001:1;
+totalProduct=dose*factor*total/100;unit=(p.unit.startsWith("mL")||p.unit.startsWith("g"))?(p.unit.startsWith("mL")?"L":"kg"):(p.unit.startsWith("L")?"L":"kg");
+perTank=total>0?totalProduct*Math.min(CONFIG.drone,total)/total:0;
+}
+lines.push(`<div><b>${escapeHtml(p.name)}</b> (${escapeHtml(p.type)}): ${fmt(totalProduct)} ${unit} no total; aproximadamente ${fmt(perTank)} ${unit} por tanque cheio proporcional. <span class="muted">Alvo: ${escapeHtml(p.target||"não informado")}</span></div>`);
+});
+$("calcResults").innerHTML=lines.length?lines.join(""):"Adicione produtos e informe as doses para calcular as quantidades.";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function snapshot(){const area=Number(val("area"))||0;return {date:val("date"),field:val("field"),crop:val("crop"),area,kind:val("kind"),stage:val("stage"),target:val("target"),notes:val("notes"),products:products.map(p=>({...p})),config:{...CONFIG},totalMix:area*CONFIG.rate,created:new Date().toISOString()}}
+function saveApplication(){const a=snapshot();if(!a.area||a.area<=0){alert("Informe uma área válida.");return}history.unshift(a);localStorage.setItem("spray_history",JSON.stringify(history));alert("Aplicação salva neste iPhone.");renderHistory()}
+function reportHTML(a){let prods=a.products.map(p=>`<tr><td>${escapeHtml(p.type)}</td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.dose)} ${escapeHtml(p.unit)}</td><td>${escapeHtml(p.target)}</td></tr>`).join("");return `<p><b>Data:</b> ${escapeHtml(a.date||"Não informada")} &nbsp; <b>Talhão:</b> ${escapeHtml(a.field||"Não informado")}</p><p><b>Cultura:</b> ${escapeHtml(a.crop||"Não informada")} &nbsp; <b>Tipo:</b> ${escapeHtml(a.kind)}</p><p><b>Área:</b> ${fmt(a.area)} ha &nbsp; <b>Alvo:</b> ${escapeHtml(a.target||"Não informado")}</p><p><b>Estágio:</b> ${escapeHtml(a.stage||"Não informado")}</p><h3>Parâmetros do equipamento</h3><p>DJI T20 · tanque 20 L · misturador 200 L · faixa 7 m · volume 25 L/ha · velocidade 20 km/h · altura informada: acima de 10 m.</p><p><b>Calda estimada:</b> ${fmt(a.totalMix)} L &nbsp; <b>Tanques:</b> ${Math.ceil(a.totalMix/20)} &nbsp; <b>Preparações de 200 L:</b> ${Math.ceil(a.totalMix/200)}</p><h3>Produtos informados</h3><table style="width:100%;border-collapse:collapse" border="1" cellpadding="6"><tr><th>Categoria</th><th>Produto</th><th>Dose informada</th><th>Alvo</th></tr>${prods}</table><p><b>Observações:</b> ${escapeHtml(a.notes||"Nenhuma")}</p><hr><p><b>Conferência obrigatória:</b> este relatório registra os dados informados e cálculos volumétricos. Não atesta registro, autorização de uso, autorização para aplicação por drone, compatibilidade de mistura ou adequação da dose. Conferir bula/rótulo, sistema oficial de registro e exigências legais antes da aplicação.</p>`}
+function makeReport(a=null){a=a||snapshot();$("reportContent").innerHTML=reportHTML(a);showTab("report");setTimeout(()=>window.print(),250)}
+function renderHistory(){$("historyList").innerHTML=history.length?history.map((a,i)=>`<div class="listitem"><b>${escapeHtml(a.crop||"Cultura não informada")} · ${fmt(a.area)} ha</b><div class="muted">${escapeHtml(a.date||"Sem data")} · ${escapeHtml(a.kind)}</div><div class="row" style="margin-top:8px"><button class="secondary" onclick="makeReport(history[${i}])">PDF / imprimir</button><button class="danger" onclick="deleteHistory(${i})">Excluir</button></div></div>`).join(""):"Nenhuma aplicação salva ainda."}
+function deleteHistory(i){if(confirm("Excluir esta aplicação?")){history.splice(i,1);localStorage.setItem("spray_history",JSON.stringify(history));renderHistory()}}
+function saveProduct(){const name=val("libName");if(!name){alert("Informe o nome comercial.");return}library.push({name,type:val("libType"),active:val("libActive"),note:val("libNote")});localStorage.setItem("spray_library",JSON.stringify(library));("libName").value=("libActive").value=("libNote").value="";renderLibrary()}
+function renderLibrary(){$("productLibrary").innerHTML=library.length?library.map((p,i)=><div class="listitem"><b>${escapeHtml(p.name)}</b> <span class="pill">${escapeHtml(p.type)}</span><div class="muted">${escapeHtml(p.active||"Ingrediente ativo não informado")}</div><div class="muted">${escapeHtml(p.note||"Sem observações")}</div><button class="danger" style="margin-top:6px" onclick="deleteLibrary(${i})">Excluir</button></div>).join(""):"Nenhum produto cadastrado."}
+function deleteLibrary(i){library.splice(i,1);localStorage.setItem("spray_library",JSON.stringify(library));renderLibrary()}
+function exportBackup(){const data={library,history};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="backup-pulverizacao.json";a.click();URL.revokeObjectURL(url)}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);library=Array.isArray(d.library)?d.library:[];history=Array.isArray(d.history)?d.history:[];localStorage.setItem("spray_library",JSON.stringify(library));localStorage.setItem("spray_history",JSON.stringify(history));alert("Cópia importada.");renderHistory();renderLibrary()}catch(err){alert("Arquivo de cópia inválido.")}};r.readAsText(f)}
+function clearAll(){if(confirm("Isso apagará produtos e histórico salvos neste iPhone. Você exportou uma cópia?")&&confirm("Confirma apagar todos os dados?")){localStorage.removeItem("spray_library");localStorage.removeItem("spray_history");library=[];history=[];renderHistory();renderLibrary();alert("Dados apagados.")}}
+$("date").value=new Date().toISOString().slice(0,10);
+$("area").addEventListener("input",calculate);
+$("homeArea").textContent="30,78 ha";
+addProduct({type:"Herbicida"});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch({});
+</script>
+</body></html>
