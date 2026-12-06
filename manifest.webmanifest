@@ -1,0 +1,9 @@
+{
+  "name": "Meu Controle de Pulverização",
+  "short_name": "Pulverização",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f2",
+  "theme_color": "#173d2a",
+  "description": "Controle particular de aplicações com drone agrícola"
+}
